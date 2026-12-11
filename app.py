@@ -32,18 +32,37 @@ if uploaded_file is not None:
         new_df=funcs.active_users(df)
         fig,ax=plt.subplots()               ##BAR GRAPH
         fig2,ax2=plt.subplots()             ##PIE CHART                
-        
-        col1,col2,col3=st.columns(3)   
+           
 
-        with col1:
-            st.dataframe(new_df)
+        st.dataframe(new_df)
 
-        with col2:
-            ax.bar(new_df['name'].head(),new_df['percent'].head() )
-            ax.tick_params(axis='x', rotation=45)
-            st.pyplot(fig)
-        with col3:
-            fig2, ax2 = plt.subplots()
-            ax2.pie(new_df['percent'], labels=new_df['name'], autopct='%1.1f%%')
-            st.pyplot(fig2)
+        ax.bar(new_df['name'].head(),new_df['percent'].head() )         ##BAR GRAPH
+        ax.tick_params(axis='x', rotation=45)
+        st.pyplot(fig)
+            
+        fig2, ax2 = plt.subplots()
+        ax2.pie(new_df['percent'], labels=new_df['name'], autopct='%1.1f%%') ##PIE CHART
+        st.pyplot(fig2)
+    
+
+    st.title("Most Common Words")
+    common_df= funcs.common_words(selection_hogayi_hai,df)          
+    st.dataframe(common_df)                                                   ####DATAFRAME FOR COMMON WORDS WITH WORDS AND FREQ
+
+    st.title("BARGRAPH")
+    fig4,ax4=plt.subplots() 
+    ax4.bar(common_df['word'],common_df['frequency'])
+
+    ####plt.ylim(top = max(common_df('frequency')))   FIND HOW TO CUSTOMISE Y-AXIS
+    
+    ax4.tick_params(axis='x', rotation=45)
+    st.pyplot(fig4)                                                           #######BARGRAPH FOR ABOVE DATAFRAME
+    
+    #########WORDCLOUD
+    st.title("WordCloud")
+    df_wc=funcs.create_wordcloud(selection_hogayi_hai,df)           
+    fig3,ax3=plt.subplots()
+    ax3.imshow(df_wc.to_array())
+    ax3.axis("off")
+    st.pyplot(fig3)                                                            ##########WORDCLOUD 
 
