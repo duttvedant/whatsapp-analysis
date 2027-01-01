@@ -3,13 +3,13 @@ import pandas as pd
 from wordcloud import WordCloud
 from collections import Counter
 
-
-
 def get_media(df):
       return df[(df['message'] == "<sticker omitted>\n") |
+                    (df['message'] == "<media omitted>\n") |
                     (df['message'] == "<image omitted>\n") |
                     (df['message'] == "<video omitted>\n") |
                     (df['message'] == "<GIF omitted>\n") |
+                    (df['message'] == "^<document omitted>\s+.*\.pdf$\n") |
                     (df['message'] == "<voice message omitted>\n"
                      )]
 def fetch_stats(selected_user,df):
@@ -67,5 +67,32 @@ def remove_stop_words(df):
             if word not in stop_words:
                 words.append(word)
     return words
+
+def monthly_timeline(selected_user,df):
+    if selected_user != 'Overall':
+        df = df[df['user'] == selected_user]
+    timeline = df.groupby(['year', 'month_num', 'month']).count()['message'].reset_index()
+    time = []
+    for i in range(timeline.shape[0]):
+        time.append(timeline['month'][i] + "-" + str(timeline['year'][i]))
+    timeline['time'] = time
+    return timeline
+
+
+def week_activity_map(selected_user,df):
+    if selected_user != 'Overall':
+        df = df[df['user'] == selected_user]
+    return df['day_name'].value_counts()
+
+def month_activity_map(selected_user,df):
+    if selected_user != 'Overall':
+        df = df[df['user'] == selected_user]
+    return df['month'].value_counts()
+
+def activity_heatmap(selected_user,df):
+    if selected_user != 'Overall':
+        df = df[df['user'] == selected_user]
+    user_heatmap = df.pivot_table(index='day_name', columns='period', values='message', aggfunc='count').fillna(0)
+    return user_heatmap
 
 

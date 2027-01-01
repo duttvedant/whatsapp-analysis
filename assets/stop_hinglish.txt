@@ -1,4 +1,12 @@
+<sticker omitted>
+<media omitted>
+<document omitted>
+<GIF omitted>
+<video omitted>
+<image omitted>
+<voice message omitted>
 a
+aa
 aadi
 aaj
 aap
@@ -407,6 +415,7 @@ jaise
 jaisi
 jata
 jayega
+ji
 jidhar
 jin
 jinhe
@@ -628,6 +637,7 @@ never
 nevertheless
 new
 next
+ni
 nhi
 nine
 no
